@@ -32,30 +32,6 @@
         <label>Status: </label>
         <input type="text" name="status" id="status"/>
         <br>
-        <label>Logradouro </label>
-        <input type="text" name="logradouro" id="logradouro"/>
-        <br><br>
-        <label>Número </label>
-        <input type="number" name="numero" id="numero"/>
-        <br><br>
-        <label>Complemento </label>
-        <input type="text" name="complemento" id="complemento"/>
-        <br><br>
-        <label>Bairro </label>
-        <input type="text" name="bairro" id="bairro"/>
-        <br><br>
-        <label>Cidade </label>
-        <input type="text" name="cidade" id="cidade"/>
-        <br><br>
-        <label>Estado </label>
-        <input type="text" name="estado" id="estado"/>
-        <br><br>
-        <label>Pais </label>
-        <input type="text" name="pais" id="pais"/>
-        <br><br>
-        <label>CEP </label>
-        <input type="number" name="cep" id="cep"/>
-        <br><br>
 
         <button type="submit">Cadastrar
             <?php
@@ -66,20 +42,11 @@
                     $cpf      = $_POST['cpf'];
                     $telefone = $_POST['telefone'];
                     $status   = $_POST['status'];
-                    $logradouro  = $_POST['logradouro'];
-                    $numero      = $_POST['numero'];
-                    $bairro      = $_POST['bairro'];
-                    $complemento = $_POST['complemento'];
-                    $cidade      = $_POST['cidade'];
-                    $estado      = $_POST['estado'];
-                    $pais        = $_POST['pais'];
-                    $cep         = $_POST['cep'];
-
-                    //Agora vou trazer os dados do formulário
-                    $endereco = new Endereco($codigo, $logradouro, $numero, $bairro, 
-                                             $complemento, $cidade, $estado, $pais, $cep);
+                
                     
-                    $pessoa = new Pessoa($codigo, $nome, $cpf, $telefone, $endereco, $status);
+                    session_start();
+
+                    $pessoa = new Pessoa($codigo, $nome, $cpf, $telefone, $_SESSION['endereco'], $status);
                     
                 }catch(Except $erro){
                     echo "Algo deu errado!!! <br><br> $erro";
@@ -90,6 +57,7 @@
             echo $pessoa->imprimir();
         ?>
     </form>
+    <button><a href="cadastrarEndereco.php">Cadastrar Endereço</a></button>
     <button><a href="index.php">Voltar</a></button>
 
 </body>

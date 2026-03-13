@@ -45,6 +45,7 @@
         <br><br>
         <button type="submit">Cadastrar
             <?php
+                session_start();
                 $codigo      = $_POST['codigo'];
                 $logradouro  = $_POST['logradouro'];
                 $numero      = $_POST['numero'];
@@ -64,10 +65,13 @@
                                          $estado,
                                          $pais,
                                          $cep);
-                
+                $_SESSION["endereco"] = $endereco;
+                //Mudar para a tela de cadastrar pessoa
+                header('location: cadastrarpessoa.php');
             ?>
         </button> 
-        <button><a>Voltar</a></button>
+        
+        <button><a href="cadastrarpessoa.php">Voltar</a></button>
         <?php
             echo $endereco->imprimir();
         ?>
